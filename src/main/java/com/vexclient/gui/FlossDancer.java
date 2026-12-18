@@ -29,7 +29,7 @@ public final class FlossDancer {
     private static Identifier skin(MinecraftClient mc) {
         try {
             if (mc.player != null) {
-                return mc.player.getSkinTextures().body().texturePath();
+                return mc.player.getSkin().body().texturePath();
             }
         } catch (Throwable ignored) {
             // fall through to Steve
@@ -40,7 +40,7 @@ public final class FlossDancer {
     private static boolean isSlim(MinecraftClient mc) {
         try {
             if (mc.player != null) {
-                return String.valueOf(mc.player.getSkinTextures().model())
+                return String.valueOf(mc.player.getSkin().model())
                         .toUpperCase(Locale.ROOT).contains("SLIM");
             }
         } catch (Throwable ignored) {
